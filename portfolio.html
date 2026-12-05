@@ -34,7 +34,8 @@ button{border:0;border-radius:6px;padding:10px 14px;font-weight:600;cursor:point
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
 .about p{margin:0 0 12px}.about p:last-child{margin-bottom:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:var(--accent-soft);border-radius:8px;padding:18px;text-align:center}
+.stat{display:block;background:var(--accent-soft);border:2px solid transparent;border-radius:8px;padding:18px;text-align:center;text-decoration:none;color:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.stat:hover,.stat:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
 .stat b{display:block;font-size:34px;color:var(--accent);line-height:1.1}.stat span{color:var(--muted);font-size:13px}
 .timeline{border-left:3px solid var(--accent-soft);margin-left:6px;padding-left:20px}
 .t-item{position:relative;padding-bottom:18px}
@@ -61,7 +62,9 @@ button{border:0;border-radius:6px;padding:10px 14px;font-weight:600;cursor:point
 .trend a{color:var(--accent);text-decoration:none}.trend a:hover{text-decoration:underline}
 .note{font-size:13px;color:var(--muted)}
 .export{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);font-size:12px;text-align:center}
+footer{background:var(--accent);color:#fff;margin-top:10px;padding:20px;text-align:center;font-size:14px}
+footer .in{max-width:1100px;margin:0 auto;display:flex;gap:6px 24px;justify-content:center;flex-wrap:wrap}
+footer a{color:#fff;font-weight:600;text-decoration:underline}
 body:not(.edit) .edit-only{display:none!important}
 @media (max-width:640px){
 .hero{flex-direction:column;text-align:center;padding:22px 14px;gap:14px}
@@ -79,9 +82,9 @@ button{min-height:44px}
 .goal{padding:12px;gap:10px}
 .export input[type=file]{width:100%}
 .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{white-space:nowrap;flex:none}
-footer{padding:6px 14px 24px}
+footer{padding:16px 14px}
 }
-@media print{body{background:#fff}nav,button,.edit-only,.filters{display:none!important}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}header{background:#fff;color:#111}.avatar{border-color:#ccc}}
+@media print{body{background:#fff}nav,button,.edit-only,.filters{display:none!important}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}header,footer{background:#fff;color:#111}footer a{color:#111}.avatar{border-color:#ccc}}
 </style>
 </head>
 <body>
@@ -111,17 +114,17 @@ footer{padding:6px 14px 24px}
 <section class="card">
 <h2>Счётчики</h2>
 <div class="stats">
-<div class="stat"><b id="statAchievements">0</b><span>Достижений</span></div>
-<div class="stat"><b id="statSkills">0</b><span>Навыков</span></div>
-<div class="stat"><b id="statProjects">0</b><span>Проектов</span></div>
-<div class="stat"><b id="statGoals">0</b><span>Активных целей</span></div>
+<a class="stat" href="#achievements" data-tab="achievements"><b id="statAchievements">0</b><span>Достижений</span></a>
+<a class="stat" href="#skills" data-tab="skills"><b id="statSkills">0</b><span>Навыков</span></a>
+<a class="stat" href="#projects" data-tab="projects"><b id="statProjects">0</b><span>Проектов</span></a>
+<a class="stat" href="#goals" data-tab="goals"><b id="statGoals">0</b><span>Активных целей</span></a>
 </div>
 </section>
 </div>
 
 <div class="panel" id="tab-trends">
 <section class="card">
-<h2>Тренды в хранении данных</h2>
+<h2>Тренды в области работы с данными</h2>
 <p class="note" id="trendUpdated">Дайджест ещё не загружен.</p>
 <div class="filters" id="trendFilters"></div>
 <div id="trends"><p class="note">Загрузка дайджеста…</p></div>
@@ -180,7 +183,7 @@ footer{padding:6px 14px 24px}
 </div>
 </section>
 </main>
-<footer>Хамидова Е. А. • Портфолио • Тренды обновляются ежедневно</footer>
+<footer><div class="in"><span>Хамидова Е. А. • Портфолио • Тренды обновляются ежедневно</span><span>E-mail: <a href="mailto:ekhamidova@mail.ru">ekhamidova@mail.ru</a></span></div></footer>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='portfolio_edit_v3';
@@ -196,7 +199,7 @@ if(!TABS.includes(name))name='overview';
 document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));
 document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.tab===name;a.classList.toggle('active',on);if(on){const box=a.parentElement;box.scrollTo({left:a.offsetLeft-(box.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}});
 history.replaceState(null,'','#'+name)}
-document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(a){e.preventDefault();showTab(a.dataset.tab);window.scrollTo({top:0})}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(a){e.preventDefault();showTab(a.dataset.tab);window.scrollTo({top:0})}});
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function join(arr){return arr.filter(Boolean).map(esc).join(' • ')}
