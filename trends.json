@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:38:50.698904+00:00",
+  "generated_at": "2026-12-05T14:55:46.682095+00:00",
   "items": [
     {
       "title": "The 2026 Ultimate Guide to Storage",
@@ -101,11 +101,11 @@
       "why": ""
     },
     {
-      "title": "Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ",
-      "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/",
-      "source": "www.infoq.com",
-      "date": "2026-12-04",
-      "summary": "Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ - InfoQ\n...\n- **Stay updated on topics and peers that matter to you** Receive instant alerts on the latest insights and trends.\n...\nJan21,2027\nAI Engineering Certification\nBuilding RAG pipelines or AI agents?\nWork through retrieval, context, evals, and",
+      "title": "Databases News - The Register",
+      "url": "https://www.theregister.com/databases/",
+      "source": "www.theregister.com",
+      "date": "2026-12-03",
+      "summary": "Database news | The Register\n# Database news | The Register\n...\n## SOFTWARE > DATABASES\n### Latest news on database software and vendors\n## AWS gives AI coding agents their own PostgreSQL playgrounds\nAurora previews add isolated test branches alongside managed replication into Iceberg tables for analytics\n## Microsoft brings serverless PostgreSQL i",
       "topic": "AI и данные",
       "why": ""
     },
@@ -123,7 +123,7 @@
       "url": "https://itbrief.asia/tag/object-storage",
       "source": "itbrief.asia",
       "date": "2026-12-04",
-      "summary": "# Object storage Stories\n## Dell adds GPU tools to speed AI data queries & controls\nThe upgrades aim to speed AI data prep and tighten governance, as companies worry about agents querying sensitive records across storage systems.\nBy Joseph Gabriel Lagonsin • 4 min read • 3 days ago\n...\n## Enterprise Tech in 2027: Rising Hardware Costs, Stealth Cybe",
+      "summary": "# Object storage Stories\n## HPE adds AI governance & billing tools with NVIDIA\n...\n## Dell adds GPU tools to speed AI data queries & controls\nThe upgrades aim to speed AI data prep and tighten governance, as companies worry about agents querying sensitive records across storage systems.\nBy Joseph Gabriel Lagonsin • 4 min read • 3 days ago\n...\n## En",
       "topic": "Инфраструктура",
       "why": ""
     },
