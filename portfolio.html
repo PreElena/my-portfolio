@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои достижения и знания</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--ok:#34d399;--danger:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{padding:28px 20px;text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a)}
+h1{margin:0;font-size:clamp(24px,4vw,36px)}p.lead{color:var(--muted);margin:8px 0 0}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid #334155;border-radius:16px;padding:18px;margin-bottom:18px}
+h2{margin:0 0 12px;font-size:20px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+input,textarea,select{width:100%;background:#0b1220;border:1px solid #334155;color:var(--text);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:90px;resize:vertical}button{border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+.primary{background:var(--accent);color:#062033}.secondary{background:#334155;color:var(--text)}.danger{background:#7f1d1d;color:#fecaca}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+.item{border:1px solid #334155;border-radius:12px;padding:12px;margin:10px 0;background:#0b1220}
+.item h3{margin:0 0 4px;font-size:16px}.item .meta{color:var(--muted);font-size:12px;margin-bottom:6px}.item .desc{white-space:pre-wrap}
+.badge{display:inline-block;background:#1e3a8a;color:#bfdbfe;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+.actions{margin-top:8px;display:flex;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--accent)}.stat span{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter{background:#0b1220;border:1px solid #334155;color:var(--text);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.filter.active{background:var(--accent);color:#062033;border-color:var(--accent)}
+.trend{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+.trend a{color:var(--accent);text-decoration:none}.trend a:hover{text-decoration:underline}
+.note{font-size:13px;color:var(--muted)}
+.export{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media print{body{background:#fff;color:#111}header{background:#fff;color:#111}.card,.item,.stat{border-color:#ccc;background:#fff}.primary,.secondary,.danger,button{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Мои достижения и знания</h1>
+<p class="lead">Личная база достижений, навыков, проектов, целей и ежедневных трендов в хранении данных.</p>
+</header>
+<main>
+<section class="card">
+<h2>Обзор</h2>
+<div class="stats">
+<div class="stat"><b id="statAchievements">0</b><span>Достижений</span></div>
+<div class="stat"><b id="statSkills">0</b><span>Навыков</span></div>
+<div class="stat"><b id="statProjects">0</b><span>Проектов</span></div>
+<div class="stat"><b id="statGoals">0</b><span>Активных целей</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Тренды в хранении данных</h2>
+<p class="note" id="trendUpdated">Дайджест ещё не загружен.</p>
+<div class="filters" id="trendFilters"></div>
+<div id="trends"><p class="note">Загрузка дайджеста… Если файл trends.json отсутствует, откройте страницу после первой ежедневной генерации.</p></div>
+</section>
+
+<section class="card">
+<h2>Добавить достижение</h2>
+<label>Название</label><input id="aTitle" placeholder="Например: Победа в хакатоне">
+<div class="row"><div><label>Дата</label><input id="aDate" type="date"></div><div><label>Категория</label><select id="aCategory"><option>Учёба</option><option>Работа</option><option>Спорт</option><option>Творчество</option><option>Волонтёрство</option><option>Другое</option></select></div></div>
+<label>Описание</label><textarea id="aDesc" placeholder="Что сделано, какой результат, какая роль"></textarea>
+<button class="primary" onclick="addAchievement()">Добавить достижение</button>
+</section>
+
+<section class="card"><h2>Достижения</h2><div id="achievements"></div></section>
+
+<section class="card">
+<h2>Добавить навык или знание</h2>
+<div class="row"><div><label>Название</label><input id="sName" placeholder="Python, английский B2, Figma"></div><div><label>Уровень</label><select id="sLevel"><option>Начальный</option><option>Средний</option><option>Продвинутый</option><option>Экспертный</option></select></div></div>
+<label>Комментарий</label><textarea id="sDesc"></textarea>
+<button class="primary" onclick="addSkill()">Добавить навык</button>
+</section>
+
+<section class="card"><h2>Навыки и знания</h2><div id="skills"></div></section>
+
+<section class="card">
+<h2>Проекты и опыт</h2>
+<label>Название</label><input id="pTitle">
+<div class="row"><div><label>Период</label><input id="pPeriod"></div><div><label>Роль</label><input id="pRole"></div></div>
+<label>Описание и результат</label><textarea id="pDesc"></textarea>
+<button class="primary" onclick="addProject()">Добавить проект</button>
+<div id="projects"></div>
+</section>
+
+<section class="card">
+<h2>Цели</h2>
+<label>Новая цель</label><input id="gTitle">
+<label>Срок</label><input id="gDate" type="date">
+<button class="primary" onclick="addGoal()">Добавить цель</button>
+<div id="goals"></div>
+</section>
+
+<section class="card">
+<h2>Данные</h2>
+<div class="export">
+<button class="secondary" onclick="exportData()">Скачать JSON</button>
+<input type="file" id="importFile" accept=".json" onchange="importData(event)">
+<button class="danger" onclick="clearAll()">Очистить всё</button>
+<button class="secondary" onclick="window.print()">Печать / PDF</button>
+</div>
+</section>
+</main>
+<script>
+const KEY='personal_portfolio_v2';let data=JSON.parse(localStorage.getItem(KEY)||'{"achievements":[],"skills":[],"projects":[],"goals":[]}');
+let trends=[],activeTrendFilter='all';
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addAchievement(){const t=aTitle.value.trim();if(!t)return;data.achievements.unshift({title:t,date:aDate.value,category:aCategory.value,desc:aDesc.value});aTitle.value=aDate.value=aDesc.value='';save()}
+function addSkill(){const t=sName.value.trim();if(!t)return;data.skills.unshift({name:t,level:sLevel.value,desc:sDesc.value});sName.value=sDesc.value='';save()}
+function addProject(){const t=pTitle.value.trim();if(!t)return;data.projects.unshift({title:t,period:pPeriod.value,role:pRole.value,desc:pDesc.value});pTitle.value=pPeriod.value=pRole.value=pDesc.value='';save()}
+function addGoal(){const t=gTitle.value.trim();if(!t)return;data.goals.unshift({title:t,date:gDate.value,done:false});gTitle.value='';save()}
+function del(kind,i){if(confirm('Удалить запись?')){data[kind].splice(i,1);save()}}
+function toggleGoal(i){data.goals[i].done=!data.goals[i].done;save()}
+function setTrendFilter(f){activeTrendFilter=f;renderTrends()}
+function renderTrends(){
+const topics=['all',...new Set(trends.map(t=>t.topic||'Общее'))];
+trendFilters.innerHTML=topics.map(t=>`<button class="filter ${t===activeTrendFilter?'active':''}" onclick="setTrendFilter('${esc(t)}')">${t==='all'?'Все темы':esc(t)}</button>`).join('');
+const shown=trends.filter(t=>activeTrendFilter==='all'||(t.topic||'Общее')===activeTrendFilter);
+trendsList=shown;
+document.getElementById('trends').innerHTML=shown.length?shown.map(t=>`<div class="trend"><h3><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a></h3><div class="meta">${esc(t.source||'')} • ${esc(t.date||'')} • <span class="badge">${esc(t.topic||'Общее')}</span></div><div class="desc">${esc(t.summary||'')}</div>${t.why?`<div class="note"><b>Почему важно:</b> ${esc(t.why)}</div>`:''}</div>`).join(''):'<p class="note">Материалов по выбранной теме пока нет.</p>'}
+async function loadTrends(){try{const r=await fetch('trends.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();trends=d.items||[];trendUpdated.textContent='Обновлено: '+(d.generated_at||'неизвестно');renderTrends()}catch{trendUpdated.textContent='Дайджест пока не сгенерирован.';document.getElementById('trends').innerHTML='<p class="note">Добавьте trends.json в корень сайта или запустите GitHub Actions.</p>'}}
+function render(){
+statAchievements.textContent=data.achievements.length;statSkills.textContent=data.skills.length;statProjects.textContent=data.projects.length;statGoals.textContent=data.goals.filter(g=>!g.done).length;
+achievements.innerHTML=data.achievements.map((x,i)=>`<div class="item"><h3>${esc(x.title)}</h3><div class="meta">${esc(x.date||'')} • ${esc(x.category||'')}</div><div class="desc">${esc(x.desc)}</div><div class="actions"><button class="danger" onclick="del('achievements',${i})">Удалить</button></div></div>`).join('')||'<p class="note">Пока нет достижений.</p>';
+skills.innerHTML=data.skills.map((x,i)=>`<div class="item"><h3>${esc(x.name)}</h3><div class="meta"><span class="badge">${esc(x.level||'')}</span></div><div class="desc">${esc(x.desc)}</div><div class="actions"><button class="danger" onclick="del('skills',${i})">Удалить</button></div></div>`).join('')||'<p class="note">Пока нет навыков.</p>';
+projects.innerHTML=data.projects.map((x,i)=>`<div class="item"><h3>${esc(x.title)}</h3><div class="meta">${esc(x.period||'')} • ${esc(x.role||'')}</div><div class="desc">${esc(x.desc)}</div><div class="actions"><button class="danger" onclick="del('projects',${i})">Удалить</button></div></div>`).join('')||'<p class="note">Пока нет проектов.</p>';
+goals.innerHTML=data.goals.map((x,i)=>`<div class="item"><h3>${x.done?'✅ ':'• '}${esc(x.title)}</h3><div class="meta">${esc(x.date||'')}</div><div class="actions"><button class="secondary" onclick="toggleGoal(${i})">${x.done?'Отметить как активную':'Отметить выполненной'}</button><button class="danger" onclick="del('goals',${i})">Удалить</button></div></div>`).join('')||'<p class="note">Пока нет целей.</p>'}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-achievements.json';a.click()}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.achievements)data=d;save()}catch{alert('Не удалось прочитать файл')}};r.readAsText(f)}
+function clearAll(){if(confirm('Удалить все данные без возможности восстановления?')){data={achievements:[],skills:[],projects:[],goals:[]};save()}}
+render();loadTrends();
+</script>
+</body>
+</html>
