@@ -3,46 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мои достижения и знания</title>
+<title>Хамидова Елена Александровна — портфолио</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
-header{padding:28px 20px;text-align:center;background:linear-gradient(135deg,#1e3a8a,#0f172a)}
-h1{margin:0;font-size:clamp(24px,4vw,36px)}p.lead{color:var(--muted);margin:8px 0 0}
+:root{--bg:#f3f5f9;--card:#fff;--text:#1a2433;--muted:#5b6778;--line:#dde3ec;--accent:#0b3d7a;--accent-soft:#e6eef8;--green:#1f8a3b;--green-soft:#e4f4e8;--warn:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;line-height:1.5}
+header{background:var(--accent);color:#fff}
+.hero{max-width:1100px;margin:0 auto;padding:32px 20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.avatar{width:120px;height:120px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.5);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--accent);overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.hero h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.2}
+.hero .role{margin:6px 0 0;font-size:18px;opacity:.95}
+.hero .org{margin:4px 0 0;font-size:14px;opacity:.8}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .in{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 14px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 main{max-width:1100px;margin:0 auto;padding:20px}
-.card{background:var(--card);border:1px solid #334155;border-radius:16px;padding:18px;margin-bottom:18px}
-h2{margin:0 0 12px;font-size:20px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
-input,textarea,select{width:100%;background:#0b1220;border:1px solid #334155;color:var(--text);border-radius:10px;padding:10px;font:inherit}
-textarea{min-height:90px;resize:vertical}button{border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
-.primary{background:var(--accent);color:#062033}.secondary{background:#334155;color:var(--text)}.danger{background:#7f1d1d;color:#fecaca}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h2{margin:0 0 14px;font-size:20px;color:var(--accent);padding-bottom:8px;border-bottom:2px solid var(--accent-soft)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+input,textarea,select{width:100%;background:#fff;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:10px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:6px;padding:10px 14px;font-weight:600;cursor:pointer}
+.primary{background:var(--accent);color:#fff}.secondary{background:var(--accent-soft);color:var(--accent)}.danger{background:#fde8e8;color:#b42318}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
-.item{border:1px solid #334155;border-radius:12px;padding:12px;margin:10px 0;background:#0b1220}
-.item h3{margin:0 0 4px;font-size:16px}.item .meta{color:var(--muted);font-size:12px;margin-bottom:6px}.item .desc{white-space:pre-wrap}
-.badge{display:inline-block;background:#1e3a8a;color:#bfdbfe;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
-.actions{margin-top:8px;display:flex;gap:8px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:14px;text-align:center}
-.stat b{display:block;font-size:24px;color:var(--accent)}.stat span{color:var(--muted);font-size:12px}
+.stat{background:var(--accent-soft);border-radius:8px;padding:16px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--accent)}.stat span{color:var(--muted);font-size:13px}
+.timeline{border-left:3px solid var(--accent-soft);margin-left:6px;padding-left:20px}
+.t-item{position:relative;padding-bottom:18px}
+.t-item::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.t-item h3,.item h3{margin:0 0 4px;font-size:16px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:6px}
+.desc{white-space:pre-wrap}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.item{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff}
+.level{display:flex;gap:4px;margin:8px 0}.level i{flex:1;height:6px;border-radius:3px;background:var(--line)}.level i.on{background:var(--accent)}
+.goal{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px}
+.goal .mark{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);flex:none;margin-top:2px}
+.goal.done .mark{background:var(--green);border-color:var(--green);color:#fff;text-align:center;font-size:14px;line-height:18px}
+.goal.done h3{color:var(--green)}
+.due{font-size:12px;font-weight:600;border-radius:4px;padding:2px 8px;background:var(--accent-soft);color:var(--accent)}
+.due.soon{background:#fef3c7;color:var(--warn)}.due.over{background:#fde8e8;color:#b42318}.due.ok{background:var(--green-soft);color:var(--green)}
+.actions{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.filter{background:#0b1220;border:1px solid #334155;color:var(--text);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
-.filter.active{background:var(--accent);color:#062033;border-color:var(--accent)}
-.trend{border-left:3px solid var(--accent2);padding-left:12px;margin:12px 0}
+.filter{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-weight:500}
+.filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.trend{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0}
 .trend h3{margin:0 0 4px;font-size:16px}
 .trend a{color:var(--accent);text-decoration:none}.trend a:hover{text-decoration:underline}
-.trend .meta{color:var(--muted);font-size:12px;margin-bottom:6px}
 .note{font-size:13px;color:var(--muted)}
 .export{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);font-size:12px;text-align:center}
 body:not(.edit) .edit-only{display:none!important}
-@media print{body{background:#fff;color:#111}header{background:#fff;color:#111}.card,.item,.stat{border-color:#ccc;background:#fff}button,.edit-only{display:none!important}}
+@media print{body{background:#fff}nav,button,.edit-only,.filters{display:none!important}.card{box-shadow:none;break-inside:avoid}header{background:#fff;color:#111}.avatar{border-color:#ccc}}
 </style>
 </head>
 <body>
 <header>
-<h1>Мои достижения и знания</h1>
-<p class="lead">Достижения, навыки, проекты, цели и ежедневные тренды в хранении данных.</p>
+<div class="hero">
+<div class="avatar" id="avatar"><img src="avatar.png" alt="Аватар" onerror="this.remove();document.getElementById('avatar').textContent='ЕХ'"></div>
+<div>
+<h1>Хамидова Елена Александровна</h1>
+<p class="role">Руководитель направления</p>
+<p class="org">Департамент корпоративной архитектуры • Архитектор ФО SberData</p>
+</div>
+</div>
 </header>
+<nav><div class="in">
+<a href="#overview">Обзор</a><a href="#trends-sec">Тренды</a><a href="#achievements-sec">Достижения</a><a href="#skills-sec">Навыки</a><a href="#projects-sec">Проекты</a><a href="#goals-sec">Цели</a>
+</div></nav>
 <main>
-<section class="card">
+<section class="card" id="overview">
 <h2>Обзор</h2>
 <div class="stats">
 <div class="stat"><b id="statAchievements">0</b><span>Достижений</span></div>
@@ -52,7 +86,7 @@ body:not(.edit) .edit-only{display:none!important}
 </div>
 </section>
 
-<section class="card">
+<section class="card" id="trends-sec">
 <h2>Тренды в хранении данных</h2>
 <p class="note" id="trendUpdated">Дайджест ещё не загружен.</p>
 <div class="filters" id="trendFilters"></div>
@@ -66,7 +100,7 @@ body:not(.edit) .edit-only{display:none!important}
 <label>Описание</label><textarea id="aDesc" placeholder="Что сделано, какой результат"></textarea>
 <button class="primary" onclick="addAchievement()">Добавить достижение</button>
 </section>
-<section class="card"><h2>Достижения</h2><div id="achievements"></div></section>
+<section class="card" id="achievements-sec"><h2>Достижения</h2><div class="timeline" id="achievements"></div></section>
 
 <section class="card edit-only">
 <h2>Добавить навык или знание</h2>
@@ -74,7 +108,7 @@ body:not(.edit) .edit-only{display:none!important}
 <label>Комментарий</label><textarea id="sDesc"></textarea>
 <button class="primary" onclick="addSkill()">Добавить навык</button>
 </section>
-<section class="card"><h2>Навыки и знания</h2><div id="skills"></div></section>
+<section class="card" id="skills-sec"><h2>Навыки и знания</h2><div class="grid" id="skills"></div></section>
 
 <section class="card edit-only">
 <h2>Добавить проект</h2>
@@ -83,7 +117,7 @@ body:not(.edit) .edit-only{display:none!important}
 <label>Описание и результат</label><textarea id="pDesc"></textarea>
 <button class="primary" onclick="addProject()">Добавить проект</button>
 </section>
-<section class="card"><h2>Проекты и опыт</h2><div id="projects"></div></section>
+<section class="card" id="projects-sec"><h2>Проекты и опыт</h2><div id="projects"></div></section>
 
 <section class="card edit-only">
 <h2>Добавить цель</h2>
@@ -91,7 +125,7 @@ body:not(.edit) .edit-only{display:none!important}
 <label>Срок</label><input id="gDate" type="date">
 <button class="primary" onclick="addGoal()">Добавить цель</button>
 </section>
-<section class="card"><h2>Цели</h2><div id="goals"></div></section>
+<section class="card" id="goals-sec"><h2>Цели</h2><div id="goals"></div></section>
 
 <section class="card edit-only">
 <h2>Данные (режим редактирования)</h2>
@@ -103,10 +137,12 @@ body:not(.edit) .edit-only{display:none!important}
 </div>
 </section>
 </main>
+<footer>Хамидова Е. А. • Портфолио • Тренды обновляются ежедневно</footer>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='portfolio_edit_v3';
 const EDIT=new URLSearchParams(location.search).has('edit');
+const LEVELS=['Начальный','Средний','Продвинутый','Экспертный'];
 const emptyData=()=>({achievements:[],skills:[],projects:[],goals:[]});
 let data=emptyData(),trends=[],activeFilter='all';
 if(EDIT)document.body.classList.add('edit');
@@ -114,7 +150,8 @@ if(EDIT)document.body.classList.add('edit');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function join(arr){return arr.filter(Boolean).map(esc).join(' • ')}
 function fmtDate(iso){const d=new Date(iso);return isNaN(d)?iso:d.toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+' (МСК)'}
-function emptyText(t){return `<p class="note">${EDIT?'Пока пусто.':'Раздел скоро пополнится.'}</p>`}
+function fmtDay(s){const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
+function emptyText(){return `<p class="note">${EDIT?'Пока пусто.':'Раздел скоро пополнится.'}</p>`}
 
 function save(){if(EDIT)localStorage.setItem(KEY,JSON.stringify(data));render()}
 function addAchievement(){const t=$('aTitle').value.trim();if(!t)return;data.achievements.unshift({title:t,date:$('aDate').value,category:$('aCategory').value,desc:$('aDesc').value});$('aTitle').value=$('aDate').value=$('aDesc').value='';save()}
@@ -139,13 +176,23 @@ try{const r=await fetch('portfolio-data.json',{cache:'no-store'});if(r.ok)base={
 if(EDIT){const s=localStorage.getItem(KEY);if(s){try{base={...base,...JSON.parse(s)}}catch{}}}
 data=base;render()}
 
+function dueBadge(x){
+if(!x.date)return '';
+if(x.done)return `<span class="due ok">Выполнено</span>`;
+const days=Math.ceil((new Date(x.date)-new Date().setHours(0,0,0,0))/864e5);
+if(isNaN(days))return '';
+if(days<0)return `<span class="due over">Срок прошёл</span>`;
+if(days===0)return `<span class="due soon">Сегодня</span>`;
+return `<span class="due ${days<=14?'soon':''}">Осталось дней: ${days}</span>`}
+
 function render(){
 $('statAchievements').textContent=data.achievements.length;$('statSkills').textContent=data.skills.length;$('statProjects').textContent=data.projects.length;$('statGoals').textContent=data.goals.filter(g=>!g.done).length;
 const delBtn=(k,i)=>`<div class="actions edit-only"><button class="danger" onclick="del('${k}',${i})">Удалить</button></div>`;
-$('achievements').innerHTML=data.achievements.map((x,i)=>`<div class="item"><h3>${esc(x.title)}</h3><div class="meta">${join([x.date,x.category])}</div><div class="desc">${esc(x.desc)}</div>${delBtn('achievements',i)}</div>`).join('')||emptyText();
-$('skills').innerHTML=data.skills.map((x,i)=>`<div class="item"><h3>${esc(x.name)}</h3><div class="meta"><span class="badge">${esc(x.level||'')}</span></div><div class="desc">${esc(x.desc)}</div>${delBtn('skills',i)}</div>`).join('')||emptyText();
-$('projects').innerHTML=data.projects.map((x,i)=>`<div class="item"><h3>${esc(x.title)}</h3><div class="meta">${join([x.period,x.role])}</div><div class="desc">${esc(x.desc)}</div>${delBtn('projects',i)}</div>`).join('')||emptyText();
-$('goals').innerHTML=data.goals.map((x,i)=>`<div class="item"><h3>${x.done?'✅ ':'• '}${esc(x.title)}</h3><div class="meta">${x.date?'Срок: '+esc(x.date):''}</div><div class="actions edit-only"><button class="secondary" onclick="toggleGoal(${i})">${x.done?'Отметить как активную':'Отметить выполненной'}</button><button class="danger" onclick="del('goals',${i})">Удалить</button></div></div>`).join('')||emptyText()}
+const ach=[...data.achievements.map((x,i)=>({x,i}))].sort((a,b)=>String(b.x.date||'').localeCompare(String(a.x.date||'')));
+$('achievements').innerHTML=ach.map(({x,i})=>`<div class="t-item"><h3>${esc(x.title)}</h3><div class="meta">${x.date?esc(fmtDay(x.date)):''} ${x.category?`<span class="badge">${esc(x.category)}</span>`:''}</div><div class="desc">${esc(x.desc)}</div>${delBtn('achievements',i)}</div>`).join('')||emptyText();
+$('skills').innerHTML=data.skills.map((x,i)=>{const n=Math.max(0,LEVELS.indexOf(x.level))+1;return `<div class="item"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.level||'')}</div><div class="level">${LEVELS.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><div class="desc">${esc(x.desc)}</div>${delBtn('skills',i)}</div>`}).join('')||emptyText();
+$('projects').innerHTML=data.projects.map((x,i)=>`<div class="item" style="margin-bottom:12px"><h3>${esc(x.title)}</h3><div class="meta">${x.period?`<span class="badge">${esc(x.period)}</span>`:''}${esc(x.role||'')}</div><div class="desc">${esc((x.desc||'').trim())}</div>${delBtn('projects',i)}</div>`).join('')||emptyText();
+$('goals').innerHTML=data.goals.map((x,i)=>`<div class="goal ${x.done?'done':''}"><div class="mark">${x.done?'✓':''}</div><div style="flex:1"><h3 style="margin:0 0 4px;font-size:16px">${esc(x.title)}</h3><div class="meta">${x.date?'Срок: '+esc(fmtDay(x.date))+' ':''}${dueBadge(x)}</div><div class="actions edit-only"><button class="secondary" onclick="toggleGoal(${i})">${x.done?'Отметить как активную':'Отметить выполненной'}</button><button class="danger" onclick="del('goals',${i})">Удалить</button></div></div></div>`).join('')||emptyText()}
 
 function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='portfolio-data.json';a.click()}
 function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);data={...emptyData(),...d};save()}catch{alert('Не удалось прочитать файл')}};r.readAsText(f)}
