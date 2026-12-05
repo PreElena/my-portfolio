@@ -54,6 +54,8 @@ button{border:0;border-radius:6px;padding:10px 14px;font-weight:600;cursor:point
 .due{font-size:12px;font-weight:600;border-radius:4px;padding:2px 8px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .due.soon{background:#fef3c7;color:var(--warn)}.due.over{background:#fde8e8;color:#b42318}.due.ok{background:var(--green-soft);color:var(--green)}
 .actions{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.btn-link{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:8px 12px;font-weight:600;font-size:13px;text-decoration:none}
+.btn-link:hover{background:var(--accent);color:#fff}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .filter{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-weight:500}
 .filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -146,6 +148,7 @@ footer{padding:16px 14px}
 <label>Название</label><input id="aTitle" placeholder="Например: Победа в хакатоне">
 <div class="row"><div><label>Дата</label><input id="aDate" type="date"></div><div><label>Категория</label><select id="aCategory"><option>Учёба</option><option>Работа</option><option>Спорт</option><option>Творчество</option><option>Волонтёрство</option><option>Другое</option></select></div></div>
 <label>Описание</label><textarea id="aDesc" placeholder="Что сделано, какой результат"></textarea>
+<label>Ссылка для подтверждения (необязательно)</label><input id="aUrl" type="url" placeholder="https://awardme.ru/ru/badges/…">
 <div class="actions"><button class="primary" id="btn-achievements" onclick="addAchievement()">Добавить достижение</button><button class="secondary" id="cancel-achievements" style="display:none" onclick="cancelEdit('achievements')">Отмена</button></div>
 </section>
 <section class="card"><h2>Достижения</h2><div class="timeline" id="achievements"></div></section>
@@ -200,7 +203,7 @@ const EDIT=new URLSearchParams(location.search).has('edit');
 const LEVELS=['Начальный','Средний','Продвинутый','Экспертный'];
 const TABS=['overview','trends','habr','achievements','skills','projects','goals'];
 const ADDTXT={achievements:'Добавить достижение',skills:'Добавить навык',projects:'Добавить проект',goals:'Добавить цель'};
-const FIELDS={achievements:['aTitle','aDate','aDesc'],skills:['sName','sDesc'],projects:['pTitle','pPeriod','pRole','pDesc'],goals:['gTitle','gDate']};
+const FIELDS={achievements:['aTitle','aDate','aDesc','aUrl'],skills:['sName','sDesc'],projects:['pTitle','pPeriod','pRole','pDesc'],goals:['gTitle','gDate']};
 const HABR_TOPICS={
 'Архитектура данных':['lakehouse','data lake','озер','data mesh','data product','debezium','airflow','dbt','etl','elt','cdc','dwh','delta lake','iceberg','архитектур','хранилищ'],
 'Управление данными':['data governance','lineage','метаданн','каталог данн','качеств данн','data quality','mdm','маскирован'],
@@ -223,6 +226,8 @@ function join(arr){return arr.filter(Boolean).map(esc).join(' • ')}
 function fmtDate(iso){const d=new Date(iso);return isNaN(d)?iso:d.toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+' (МСК)'}
 function fmtDay(s){const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
 function emptyText(){return `<p class="note">${EDIT?'Пока пусто.':'Раздел скоро пополнится.'}</p>`}
+function safeUrl(u){try{const x=new URL(String(u||'').trim());return /^https?:$/.test(x.protocol)?x.href:''}catch{return ''}}
+function linkBtn(u){const h=safeUrl(u);if(!h)return '';const aw=/(^|\.)awardme\.ru$/.test(new URL(h).hostname);return `<div class="actions"><a class="btn-link" href="${esc(h)}" target="_blank" rel="noopener noreferrer">${aw?'Проверить на AwardMe':'Открыть подтверждение'}</a></div>`}
 
 function save(){if(EDIT)localStorage.setItem(KEY,JSON.stringify(data));render()}
 function setBtn(k,on){$('btn-'+k).textContent=on?'Сохранить изменения':ADDTXT[k];$('cancel-'+k).style.display=on?'':'none'}
@@ -231,12 +236,12 @@ function cancelEdit(k){editing=null;clearForm(k);setBtn(k,false)}
 function commit(k,obj){if(editing&&editing.kind===k)data[k][editing.i]={...data[k][editing.i],...obj};else data[k].unshift(k==='goals'?{...obj,done:false}:obj);clearForm(k);editing=null;setBtn(k,false);save()}
 function edit(k,i){
 const x=data[k][i];if(!x)return;editing={kind:k,i};
-if(k==='achievements'){$('aTitle').value=x.title||'';$('aDate').value=x.date||'';$('aCategory').value=x.category||'Другое';$('aDesc').value=x.desc||''}
+if(k==='achievements'){$('aTitle').value=x.title||'';$('aDate').value=x.date||'';$('aCategory').value=x.category||'Другое';$('aDesc').value=x.desc||'';$('aUrl').value=x.url||''}
 if(k==='skills'){$('sName').value=x.name||'';$('sLevel').value=x.level||'Начальный';$('sDesc').value=x.desc||''}
 if(k==='projects'){$('pTitle').value=x.title||'';$('pPeriod').value=x.period||'';$('pRole').value=x.role||'';$('pDesc').value=x.desc||''}
 if(k==='goals'){$('gTitle').value=x.title||'';$('gDate').value=x.date||''}
 setBtn(k,true);$('btn-'+k).closest('section').scrollIntoView({behavior:'smooth',block:'center'})}
-function addAchievement(){const t=$('aTitle').value.trim();if(!t)return;commit('achievements',{title:t,date:$('aDate').value,category:$('aCategory').value,desc:$('aDesc').value})}
+function addAchievement(){const t=$('aTitle').value.trim();if(!t)return;commit('achievements',{title:t,date:$('aDate').value,category:$('aCategory').value,desc:$('aDesc').value,url:safeUrl($('aUrl').value)})}
 function addSkill(){const t=$('sName').value.trim();if(!t)return;commit('skills',{name:t,level:$('sLevel').value,desc:$('sDesc').value})}
 function addProject(){const t=$('pTitle').value.trim();if(!t)return;commit('projects',{title:t,period:$('pPeriod').value,role:$('pRole').value,desc:$('pDesc').value})}
 function addGoal(){const t=$('gTitle').value.trim();if(!t)return;commit('goals',{title:t,date:$('gDate').value})}
@@ -282,7 +287,7 @@ function render(){
 $('statAchievements').textContent=data.achievements.length;$('statSkills').textContent=data.skills.length;$('statProjects').textContent=data.projects.length;$('statGoals').textContent=data.goals.filter(g=>!g.done).length;
 const delBtn=(k,i)=>`<div class="actions edit-only"><button class="secondary" onclick="edit('${k}',${i})">Редактировать</button><button class="danger" onclick="del('${k}',${i})">Удалить</button></div>`;
 const ach=[...data.achievements.map((x,i)=>({x,i}))].sort((a,b)=>String(b.x.date||'').localeCompare(String(a.x.date||'')));
-$('achievements').innerHTML=ach.map(({x,i})=>`<div class="t-item"><h3>${esc(x.title)}</h3><div class="meta">${x.date?esc(fmtDay(x.date)):''} ${x.category?`<span class="badge">${esc(x.category)}</span>`:''}</div><div class="desc">${esc(x.desc)}</div>${delBtn('achievements',i)}</div>`).join('')||emptyText();
+$('achievements').innerHTML=ach.map(({x,i})=>`<div class="t-item"><h3>${esc(x.title)}</h3><div class="meta">${x.date?esc(fmtDay(x.date)):''} ${x.category?`<span class="badge">${esc(x.category)}</span>`:''}</div><div class="desc">${esc(x.desc)}</div>${linkBtn(x.url)}${delBtn('achievements',i)}</div>`).join('')||emptyText();
 $('skills').innerHTML=data.skills.map((x,i)=>{const n=Math.max(0,LEVELS.indexOf(x.level))+1;return `<div class="item"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.level||'')}</div><div class="level">${LEVELS.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><div class="desc">${esc(x.desc)}</div>${delBtn('skills',i)}</div>`}).join('')||emptyText();
 $('projects').innerHTML=data.projects.map((x,i)=>`<div class="item" style="margin-bottom:12px"><h3>${esc(x.title)}</h3><div class="meta">${x.period?`<span class="badge">${esc(x.period)}</span>`:''}${esc(x.role||'')}</div><div class="desc">${esc((x.desc||'').trim())}</div>${delBtn('projects',i)}</div>`).join('')||emptyText();
 $('goals').innerHTML=data.goals.map((x,i)=>`<div class="goal ${x.done?'done':''}"><div class="mark">${x.done?'✓':''}</div><div style="flex:1;min-width:0"><h3 style="margin:0 0 4px;font-size:16px;overflow-wrap:anywhere">${esc(x.title)}</h3><div class="meta">${x.date?'Срок: '+esc(fmtDay(x.date))+' ':''}${dueBadge(x)}</div><div class="actions edit-only"><button class="secondary" onclick="toggleGoal(${i})">${x.done?'Отметить как активную':'Отметить выполненной'}</button><button class="secondary" onclick="edit('goals',${i})">Редактировать</button><button class="danger" onclick="del('goals',${i})">Удалить</button></div></div></div>`).join('')||emptyText()}
