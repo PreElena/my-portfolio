@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Хамидова Елена Александровна — портфолио</title>
 <style>
-:root{--bg:#f3f5f9;--card:#fff;--text:#1a2433;--muted:#5b6778;--line:#dde3ec;--accent:#0b3d7a;--accent-soft:#e6eef8;--green:#1f8a3b;--green-soft:#e4f4e8;--warn:#b45309}
+:root{--bg:#f3f6f4;--card:#fff;--text:#1a2433;--muted:#5b6778;--line:#dbe5de;--accent:#1e7b4a;--accent-soft:#e5f3ea;--green:#1e7b4a;--green-soft:#e5f3ea;--warn:#b45309}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;line-height:1.5}
 header{background:var(--accent);color:#fff}
@@ -14,7 +14,7 @@ header{background:var(--accent);color:#fff}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .hero h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.2}
 .hero .role{margin:6px 0 0;font-size:18px;opacity:.95}
-.hero .org{margin:4px 0 0;font-size:14px;opacity:.8}
+.hero .org{margin:4px 0 0;font-size:14px;opacity:.85}
 nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav .in{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
 nav a{padding:12px 16px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
@@ -30,11 +30,10 @@ textarea{min-height:90px;resize:vertical}
 button{border:0;border-radius:6px;padding:10px 14px;font-weight:600;cursor:pointer}
 .primary{background:var(--accent);color:#fff}.secondary{background:var(--accent-soft);color:var(--accent)}.danger{background:#fde8e8;color:#b42318}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
-.overview{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
-.overview .about{flex:1;min-width:280px}
-.overview .about p{margin:0 0 12px}
-.stat{background:var(--accent-soft);border-radius:8px;padding:20px 28px;text-align:center;min-width:180px}
-.stat b{display:block;font-size:40px;color:var(--accent);line-height:1.1}.stat span{color:var(--muted);font-size:13px}
+.about p{margin:0 0 12px}.about p:last-child{margin-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--accent-soft);border-radius:8px;padding:18px;text-align:center}
+.stat b{display:block;font-size:34px;color:var(--accent);line-height:1.1}.stat span{color:var(--muted);font-size:13px}
 .timeline{border-left:3px solid var(--accent-soft);margin-left:6px;padding-left:20px}
 .t-item{position:relative;padding-bottom:18px}
 .t-item::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent)}
@@ -84,12 +83,18 @@ body:not(.edit) .edit-only{display:none!important}
 <div class="panel" id="tab-overview">
 <section class="card">
 <h2>Обзор</h2>
-<div class="overview">
 <div class="about">
 <p>С 2015 года я тесно связана с технологическим направлением «Data». Работала ведущим инженером по сопровождению загрузки данных в централизованное хранилище данных (ЦХД), затем являлась экспертом надежности систем корпоративной аналитической платформы (КАП), на данный момент я корпоративный архитектор систем Data Intelligence Platform (DIP).</p>
 <p>В рамках профессиональной деятельности я проектирую и развиваю платформу данных (DIP), обеспечивающую консолидацию данных из различных источников (АС Банка, Экосистема, внешние источники данных), для построения аналитических витрин, поддержки управленческой отчетности, ML/AI-сценариев и принятия решений на основе данных.</p>
 </div>
+</section>
+<section class="card">
+<h2>Счётчики</h2>
+<div class="stats">
 <div class="stat"><b id="statAchievements">0</b><span>Достижений</span></div>
+<div class="stat"><b id="statSkills">0</b><span>Навыков</span></div>
+<div class="stat"><b id="statProjects">0</b><span>Проектов</span></div>
+<div class="stat"><b id="statGoals">0</b><span>Активных целей</span></div>
 </div>
 </section>
 </div>
@@ -212,7 +217,7 @@ if(days===0)return `<span class="due soon">Сегодня</span>`;
 return `<span class="due ${days<=14?'soon':''}">Осталось дней: ${days}</span>`}
 
 function render(){
-$('statAchievements').textContent=data.achievements.length;
+$('statAchievements').textContent=data.achievements.length;$('statSkills').textContent=data.skills.length;$('statProjects').textContent=data.projects.length;$('statGoals').textContent=data.goals.filter(g=>!g.done).length;
 const delBtn=(k,i)=>`<div class="actions edit-only"><button class="danger" onclick="del('${k}',${i})">Удалить</button></div>`;
 const ach=[...data.achievements.map((x,i)=>({x,i}))].sort((a,b)=>String(b.x.date||'').localeCompare(String(a.x.date||'')));
 $('achievements').innerHTML=ach.map(({x,i})=>`<div class="t-item"><h3>${esc(x.title)}</h3><div class="meta">${x.date?esc(fmtDay(x.date)):''} ${x.category?`<span class="badge">${esc(x.category)}</span>`:''}</div><div class="desc">${esc(x.desc)}</div>${delBtn('achievements',i)}</div>`).join('')||emptyText();
