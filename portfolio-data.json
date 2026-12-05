@@ -1,6 +1,12 @@
 {
   "achievements": [
     {
+      "title": "Certified architect — цифровой бейдж Сбера",
+      "date": "2026-08-26",
+      "category": "Учёба",
+      "desc": "Бейдж подтверждает наличие архитектурных компетенций для качественного решения базовых архитектурных задач.\nВыдан: Сбер (платформа AwardMe, стандарт Open Badges).\nПроверка: https://awardme.ru/ru/badges/9fe7fd8b-f00d-4eea-b5db-c611251ac75d"
+    },
+    {
       "title": "Настроила получение трендов в хранении данных через WorkFlow в Github и Perplexity",
       "date": "2026-12-05",
       "category": "Работа",
