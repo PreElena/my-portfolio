@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:55:46.682095+00:00",
+  "generated_at": "2026-12-05T15:04:50.966700+00:00",
   "items": [
     {
       "title": "The 2026 Ultimate Guide to Storage",
@@ -8,7 +8,7 @@
       "date": "2026-12-02",
       "summary": "The 2026 Ultimate Guide to Storage\n...\n# The Ultimate Guide to Storage\nA curated Asian edition of TechDay news, analysis, interviews, reviews, job\nmoves, and related resources for Storage.\nUpdated continuously from TechDay's regional network.\nLast updated:\nThu, 3rd Dec 2026\n## What to know about Storage\nExploring recent developments in storage reve",
       "topic": "Облачные хранилища",
-      "why": ""
+      "why": "Сводка новостей и обзоров помогает отслеживать новые технологии и практики хранения данных."
     },
     {
       "title": "Global Genomics Data Storage and Management Market Forecast 2026-2036 | $12.46 Billion Opportunity by 2036 as AI-Ready Infrastructure, Sovereign Cloud and Hybrid Storage Drive 13.3% CAGR",
@@ -17,16 +17,16 @@
       "date": "2026-12-01",
       "summary": "Global Genomics Data Storage and Management Market Forecast\n# Global Genomics Data Storage and Management Market Forecast 2026-2036 | $12.46 Billion Opportunity by 2036 as AI-Ready Infrastructure, Sovereign Cloud and Hybrid Storage Drive 13.3% CAGR\n...\nDecember 01, 2026 09:57 ET | Source: Research and Markets Follow Research and Markets\nDublin, Dec",
       "topic": "Облачные хранилища",
-      "why": ""
+      "why": "Прогноз показывает рост спроса на масштабируемое, гибридное и соответствующее требованиям хранение геномных данных."
     },
     {
       "title": "Object storage stories - TechDay UK",
       "url": "https://techday.co.uk/tag/object-storage",
       "source": "techday.co.uk",
       "date": "",
-      "summary": "TechDay UK - The United Kingdom's technology news network\n...\nObject storage stories\nNasuni partners with Oracle for cloud file storage\n...\nObject storage emerges as the backbone for private AI\nLast week\n#\nstorage\n#\ndata protection\n#\nmanufacturing\nObject storage emerges as the quiet workhorse of private AI, with 91% of enterprises relying on it to ",
+      "summary": "TechDay UK - The United Kingdom's technology news network\n...\nObject storage stories\n...\nObject storage emerges as the backbone for private AI\nLast week\n#\nstorage\n#\ndata protection\n#\nmanufacturing\nObject storage emerges as the quiet workhorse of private AI, with 91% of enterprises relying on it to scale production deployments.\nCTERA debuts Fusion D",
       "topic": "Облачные хранилища",
-      "why": ""
+      "why": "Материал о роли объектного хранения в ИИ помогает оценить его применение для больших наборов данных."
     },
     {
       "title": "Cloud Storage Stories",
@@ -35,7 +35,7 @@
       "date": "2026-09-30",
       "summary": "Cloud Storage Stories - IT Brief Asia\n...\n# Cloud Storage Stories\n...\n## Singapore firms face AI access gaps, Delinea finds\n...\nBy Raphael Veloso • 4 min read • Last month\n## Global Stories\n...\n## Google adds interactive MCP apps to Gemini Enterprise\n...\nBy Joseph Gabriel Lagonsin • 4 min read • Today\n...\nSoftware Development\n## Vercel adds Amazon ",
       "topic": "Облачные хранилища",
-      "why": ""
+      "why": "Новости облачного хранения дают представление о доступности ИИ-инфраструктуры и управлении облачными данными."
     },
     {
       "title": "Database news | The Register",
@@ -44,7 +44,7 @@
       "date": "2026-12-03",
       "summary": "### Latest news on database software and vendors\n## AWS gives AI coding agents their own PostgreSQL playgrounds\nAurora previews add isolated test branches alongside managed replication into Iceberg tables for analytics\n## Microsoft brings serverless PostgreSQL into Fabric to bridge transactions and analytics\nHorizonDB preview follows rivals' moves,",
       "topic": "Базы данных",
-      "why": ""
+      "why": "Новости СУБД помогают следить за изменениями в хранении, репликации и аналитической обработке данных."
     },
     {
       "title": "Data Platform Stories - IT Brief Asia",
@@ -53,7 +53,7 @@
       "date": "2026-12-03",
       "summary": "## Snowflake raises outlook as AI products drive growth\nAI demand helped Snowflake lift full-year product revenue guidance to USD $6.232 billion, while a record 78 customers passed the $1 million mark.\n...\n## Aerospike names Nadeem Asghar as Chief Product Officer\nThe database supplier is aiming to make its platform easier to adopt as firms race to ",
       "topic": "Базы данных",
-      "why": ""
+      "why": "Рост Snowflake на фоне ИИ показывает спрос на платформы данных и связанные с ними хранилища."
     },
     {
       "title": "November Trends for Data, Analytics & AI",
@@ -62,16 +62,16 @@
       "date": "2026-12-01",
       "summary": "November Trends for Data, Analytics & AI - by Peter Baumann\n...\n# November Trends for Data, Analytics & AI\n### The data platform is turning into a governed context and action layer for agents\n...\nDec 01, 2026\n...\n**In November vendors built less new AI functionality than the infrastructure that lets agents work safely inside the enterprise.** The *",
       "topic": "Базы данных",
-      "why": ""
+      "why": "Обзор объясняет, как платформы данных становятся управляемым контекстом для ИИ-агентов."
     },
     {
-      "title": "Databases: Latest News and Updates | Brievox",
-      "url": "https://brievox.com/databases",
-      "source": "brievox.com",
-      "date": "2026-11-12",
-      "summary": "Databases: Latest News and Updates | Brievox\n...\nDatabase releases, operations, performance, and data infrastructure.\n...\n## This week in Databases\n- **Stories in the last 7 days**\n120\n- **Reported by two or more publishers**\n...\nCounted over the stories with coverage in the last 7 days; the number after a name is its stories.\n...\n### Azure Horizon",
+      "title": "Tag: databases",
+      "url": "https://www.theregister.com/tag/databases",
+      "source": "www.theregister.com",
+      "date": "2026-12-03",
+      "summary": "## AWS gives AI coding agents their own PostgreSQL playgrounds\nAurora previews add isolated test branches alongside managed replication into Iceberg tables for analytics\n...\n## Microsoft brings serverless PostgreSQL into Fabric to bridge transactions and analytics\nHorizonDB preview follows rivals' moves, with analysts warning tighter integration co",
       "topic": "Базы данных",
-      "why": ""
+      "why": "Новости баз данных освещают новые варианты изоляции, репликации и аналитической интеграции."
     },
     {
       "title": "The Maturing Vector Database Landscape: Consolidation and Specialization in 2026",
@@ -80,7 +80,7 @@
       "date": "2026-11-27",
       "summary": "The Maturing Vector Database Landscape: Consolidation and Specialization in 2026 · merge.news\nRAG & Vector DBsFriday, November 27, 2026\n# The Maturing Vector Database Landscape: Consolidation and Specialization in 2026\nThe vector database market is undergoing a significant transformation in 2026, characterized by a dual trend of consolidation and s",
       "topic": "AI и данные",
-      "why": ""
+      "why": "Обзор векторных СУБД помогает оценить специализацию и консолидацию решений для поиска по данным."
     },
     {
       "title": "Zilliz Announces General Availability of Vector Lakebase on Zilliz Cloud",
@@ -89,7 +89,16 @@
       "date": "2026-12-01",
       "summary": "Production-ready on-demand search over data lakes joins large-scale real-time serving, plus a new SSD cache and Milvus 3.0, fully managed\nLAS VEGAS, December 01, 2026--(BUSINESS WIRE)--Zilliz, the company behind Milvus, the world's most widely adopted open-source vector database, today announced at AWS re:Invent 2026 the general availability of Vec",
       "topic": "AI и данные",
-      "why": ""
+      "why": "Запуск Vector Lakebase расширяет возможности поиска по озёрам данных и ускоренного обслуживания векторов."
+    },
+    {
+      "title": "Databases News - The Register",
+      "url": "https://www.theregister.com/databases/",
+      "source": "www.theregister.com",
+      "date": "2026-12-03",
+      "summary": "Database news | The Register\n# Database news | The Register\n...\n### Latest news on database software and vendors\n## AWS gives AI coding agents their own PostgreSQL playgrounds\nAurora previews add isolated test branches alongside managed replication into Iceberg tables for analytics\n## Microsoft brings serverless PostgreSQL into Fabric to bridge tra",
+      "topic": "AI и данные",
+      "why": "Подборка новостей СУБД помогает отслеживать развитие технологий хранения и обработки данных."
     },
     {
       "title": "vector databases - InfoQ",
@@ -98,16 +107,7 @@
       "date": "2026-11-29",
       "summary": "# vector databases\n## News about vector databases\n- #### Pinecone Introduces Open Source Vector Search Extension for PostgreSQL\non Nov 29, 2026\n- #### Open Source pg_vectorsearch Brings More Scalable Vector Search to PostgreSQL\non Nov 07, 2026\n- #### AWS Introduces Native Vector Search for DynamoDB\non Aug 16, 2026\n- AI, ML & Data Engineering\n#### P",
       "topic": "AI и данные",
-      "why": ""
-    },
-    {
-      "title": "Databases News - The Register",
-      "url": "https://www.theregister.com/databases/",
-      "source": "www.theregister.com",
-      "date": "2026-12-03",
-      "summary": "Database news | The Register\n# Database news | The Register\n...\n## SOFTWARE > DATABASES\n### Latest news on database software and vendors\n## AWS gives AI coding agents their own PostgreSQL playgrounds\nAurora previews add isolated test branches alongside managed replication into Iceberg tables for analytics\n## Microsoft brings serverless PostgreSQL i",
-      "topic": "AI и данные",
-      "why": ""
+      "why": "Новости векторных баз данных показывают новые варианты масштабируемого семантического поиска."
     },
     {
       "title": "Storage News — Server Newswire",
@@ -116,16 +116,16 @@
       "date": "",
       "summary": "Storage News — Server Newswire\n32 stories\n# Storage\nFlash, object, archive and the arrays holding it all together.\nDecember 3, 2026 · ServerNewsWire Staff\n## MinIO Makes AIStor Memory Generally Available for Shared AI Agent Context\n...\nDecember 2, 2026 · ServerNewsWire Staff\n...\nDecember 2, 2026 · ServerNewsWire Staff\n## Proxmox Datacenter Manager ",
       "topic": "Инфраструктура",
-      "why": ""
+      "why": "Сводка новостей охватывает обновления объектного, флеш- и архивного хранения."
     },
     {
       "title": "Object storage Stories - IT Brief Asia",
       "url": "https://itbrief.asia/tag/object-storage",
       "source": "itbrief.asia",
       "date": "2026-12-04",
-      "summary": "# Object storage Stories\n## HPE adds AI governance & billing tools with NVIDIA\n...\n## Dell adds GPU tools to speed AI data queries & controls\nThe upgrades aim to speed AI data prep and tighten governance, as companies worry about agents querying sensitive records across storage systems.\nBy Joseph Gabriel Lagonsin • 4 min read • 3 days ago\n...\n## En",
+      "summary": "# Object storage Stories\n## Dell adds GPU tools to speed AI data queries & controls\nThe upgrades aim to speed AI data prep and tighten governance, as companies worry about agents querying sensitive records across storage systems.\nBy Joseph Gabriel Lagonsin • 4 min read • 3 days ago\n...\n## Enterprise Tech in 2027: Rising Hardware Costs, Stealth Cybe",
       "topic": "Инфраструктура",
-      "why": ""
+      "why": "Материал о GPU и управлении данными важен для ускорения подготовки данных и контроля доступа ИИ-агентов."
     },
     {
       "title": "NxtGen Moves Beyond VMware/vSAN and Ceph with Lightbits Software-Defined Storage",
@@ -134,7 +134,7 @@
       "date": "2026-12-02",
       "summary": "NxtGen Moves Beyond VMware/vSAN and Ceph with Lightbits Software-Defined Storage\n...\n## NxtGen Moves Beyond VMware/vSAN and Ceph with Lightbits Software-Defined Storage\n- prnewswire\n- November 19,2026\n...\n*India's sovereign cloud leader deploys Lightbits SDS on Red Hat OpenShift Virtualization, delivering 4x more performance and a 50% cost reductio",
       "topic": "Инфраструктура",
-      "why": ""
+      "why": "Переход на программно-определяемое хранилище помогает оценить альтернативы VMware/vSAN и Ceph."
     },
     {
       "title": "Storage News Ticker - 19 November",
@@ -143,7 +143,7 @@
       "date": "2026-11-19",
       "summary": "Storage News Ticker - 19 November\nAI/ML\n# Storage News Ticker - 19 November\nChris Mellor Chris Mellor STORAGE EDITOR Blocks & Files editor\nPublished thu 19 Nov 2026 // 16:11 UTC\nConnector supplier **Airbyte** announced semantic search in its context layer, enabling AI agents to find relevant information – such as customer conversations, documents a",
       "topic": "Инфраструктура",
-      "why": ""
+      "why": "Дайджест новостей помогает быстро отслеживать изменения в инфраструктуре хранения данных."
     }
   ]
 }
