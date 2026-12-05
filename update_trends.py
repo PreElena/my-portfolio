@@ -11,7 +11,28 @@ from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
 API_URL = "https://api.perplexity.ai/search"
-CHAT_URL = "https://api.perplexity.ai/chat/completions"
+def add_why(items):
+    lines = [f"{i + 1}. {it['title']} — {it['summary'][:200]}" for i, it in enumerate(items)]
+    prompt = (
+        "Для каждого материала напиши одну короткую фразу по-русски (до 20 слов): "
+        "чем это важно для специалиста по хранению данных. "
+        "Верни только JSON-массив строк, по одной на материал, в том же порядке, "
+        "без пояснений и без ссылок.\n\n" + "\n".join(lines)
+    )
+    try:
+        resp = post(CHAT_URL, {"effort": "fast", "input": prompt})
+        text = resp.get("output_text") or ""
+        if not text:
+            for out in resp.get("output", []):
+                if out.get("type") == "message":
+                    for part in out.get("content", []):
+                        text += part.get("text", "")
+        start, end = text.find("["), text.rfind("]")
+        answers = json.loads(text[start:end + 1])
+        for item, why in zip(items, answers):
+            item["why"] = re.sub(r"\[\d+\]", "", str(why)).strip()
+    except Exception as e:
+        print(f"Не удалось заполнить why: {e}")
 OUTPUT = "trends.json"
 PER_TOPIC = 4
 
