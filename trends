@@ -1,4 +1,3 @@
-.github/workflows/update-trends.yml
 #!/usr/bin/env python3
 """
 Ежедневный дайджест трендов в области хранения данных.
