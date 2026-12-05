@@ -133,42 +133,42 @@ footer{padding:16px 14px}
 
 <div class="panel" id="tab-achievements">
 <section class="card edit-only">
-<h2>Добавить достижение</h2>
+<h2>Добавить / изменить достижение</h2>
 <label>Название</label><input id="aTitle" placeholder="Например: Победа в хакатоне">
 <div class="row"><div><label>Дата</label><input id="aDate" type="date"></div><div><label>Категория</label><select id="aCategory"><option>Учёба</option><option>Работа</option><option>Спорт</option><option>Творчество</option><option>Волонтёрство</option><option>Другое</option></select></div></div>
 <label>Описание</label><textarea id="aDesc" placeholder="Что сделано, какой результат"></textarea>
-<button class="primary" onclick="addAchievement()">Добавить достижение</button>
+<div class="actions"><button class="primary" id="btn-achievements" onclick="addAchievement()">Добавить достижение</button><button class="secondary" id="cancel-achievements" style="display:none" onclick="cancelEdit('achievements')">Отмена</button></div>
 </section>
 <section class="card"><h2>Достижения</h2><div class="timeline" id="achievements"></div></section>
 </div>
 
 <div class="panel" id="tab-skills">
 <section class="card edit-only">
-<h2>Добавить навык или знание</h2>
+<h2>Добавить / изменить навык или знание</h2>
 <div class="row"><div><label>Название</label><input id="sName" placeholder="Python, английский B2, Figma"></div><div><label>Уровень</label><select id="sLevel"><option>Начальный</option><option>Средний</option><option>Продвинутый</option><option>Экспертный</option></select></div></div>
 <label>Комментарий</label><textarea id="sDesc"></textarea>
-<button class="primary" onclick="addSkill()">Добавить навык</button>
+<div class="actions"><button class="primary" id="btn-skills" onclick="addSkill()">Добавить навык</button><button class="secondary" id="cancel-skills" style="display:none" onclick="cancelEdit('skills')">Отмена</button></div>
 </section>
 <section class="card"><h2>Навыки и знания</h2><div class="grid" id="skills"></div></section>
 </div>
 
 <div class="panel" id="tab-projects">
 <section class="card edit-only">
-<h2>Добавить проект</h2>
+<h2>Добавить / изменить проект</h2>
 <label>Название</label><input id="pTitle">
 <div class="row"><div><label>Период</label><input id="pPeriod" placeholder="2026"></div><div><label>Роль</label><input id="pRole"></div></div>
 <label>Описание и результат</label><textarea id="pDesc"></textarea>
-<button class="primary" onclick="addProject()">Добавить проект</button>
+<div class="actions"><button class="primary" id="btn-projects" onclick="addProject()">Добавить проект</button><button class="secondary" id="cancel-projects" style="display:none" onclick="cancelEdit('projects')">Отмена</button></div>
 </section>
 <section class="card"><h2>Проекты и опыт</h2><div id="projects"></div></section>
 </div>
 
 <div class="panel" id="tab-goals">
 <section class="card edit-only">
-<h2>Добавить цель</h2>
+<h2>Добавить / изменить цель</h2>
 <label>Цель</label><input id="gTitle">
 <label>Срок</label><input id="gDate" type="date">
-<button class="primary" onclick="addGoal()">Добавить цель</button>
+<div class="actions"><button class="primary" id="btn-goals" onclick="addGoal()">Добавить цель</button><button class="secondary" id="cancel-goals" style="display:none" onclick="cancelEdit('goals')">Отмена</button></div>
 </section>
 <section class="card"><h2>Цели</h2><div id="goals"></div></section>
 </div>
@@ -190,8 +190,10 @@ const KEY='portfolio_edit_v3';
 const EDIT=new URLSearchParams(location.search).has('edit');
 const LEVELS=['Начальный','Средний','Продвинутый','Экспертный'];
 const TABS=['overview','trends','achievements','skills','projects','goals'];
+const ADDTXT={achievements:'Добавить достижение',skills:'Добавить навык',projects:'Добавить проект',goals:'Добавить цель'};
+const FIELDS={achievements:['aTitle','aDate','aDesc'],skills:['sName','sDesc'],projects:['pTitle','pPeriod','pRole','pDesc'],goals:['gTitle','gDate']};
 const emptyData=()=>({achievements:[],skills:[],projects:[],goals:[]});
-let data=emptyData(),trends=[],activeFilter='all';
+let data=emptyData(),trends=[],activeFilter='all',editing=null;
 if(EDIT)document.body.classList.add('edit');
 
 function showTab(name){
@@ -208,11 +210,22 @@ function fmtDay(s){const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('r
 function emptyText(){return `<p class="note">${EDIT?'Пока пусто.':'Раздел скоро пополнится.'}</p>`}
 
 function save(){if(EDIT)localStorage.setItem(KEY,JSON.stringify(data));render()}
-function addAchievement(){const t=$('aTitle').value.trim();if(!t)return;data.achievements.unshift({title:t,date:$('aDate').value,category:$('aCategory').value,desc:$('aDesc').value});$('aTitle').value=$('aDate').value=$('aDesc').value='';save()}
-function addSkill(){const t=$('sName').value.trim();if(!t)return;data.skills.unshift({name:t,level:$('sLevel').value,desc:$('sDesc').value});$('sName').value=$('sDesc').value='';save()}
-function addProject(){const t=$('pTitle').value.trim();if(!t)return;data.projects.unshift({title:t,period:$('pPeriod').value,role:$('pRole').value,desc:$('pDesc').value});$('pTitle').value=$('pPeriod').value=$('pRole').value=$('pDesc').value='';save()}
-function addGoal(){const t=$('gTitle').value.trim();if(!t)return;data.goals.unshift({title:t,date:$('gDate').value,done:false});$('gTitle').value=$('gDate').value='';save()}
-function del(kind,i){if(confirm('Удалить запись?')){data[kind].splice(i,1);save()}}
+function setBtn(k,on){$('btn-'+k).textContent=on?'Сохранить изменения':ADDTXT[k];$('cancel-'+k).style.display=on?'':'none'}
+function clearForm(k){FIELDS[k].forEach(id=>$(id).value='')}
+function cancelEdit(k){editing=null;clearForm(k);setBtn(k,false)}
+function commit(k,obj){if(editing&&editing.kind===k)data[k][editing.i]={...data[k][editing.i],...obj};else data[k].unshift(k==='goals'?{...obj,done:false}:obj);clearForm(k);editing=null;setBtn(k,false);save()}
+function edit(k,i){
+const x=data[k][i];if(!x)return;editing={kind:k,i};
+if(k==='achievements'){$('aTitle').value=x.title||'';$('aDate').value=x.date||'';$('aCategory').value=x.category||'Другое';$('aDesc').value=x.desc||''}
+if(k==='skills'){$('sName').value=x.name||'';$('sLevel').value=x.level||'Начальный';$('sDesc').value=x.desc||''}
+if(k==='projects'){$('pTitle').value=x.title||'';$('pPeriod').value=x.period||'';$('pRole').value=x.role||'';$('pDesc').value=x.desc||''}
+if(k==='goals'){$('gTitle').value=x.title||'';$('gDate').value=x.date||''}
+setBtn(k,true);$('btn-'+k).closest('section').scrollIntoView({behavior:'smooth',block:'center'})}
+function addAchievement(){const t=$('aTitle').value.trim();if(!t)return;commit('achievements',{title:t,date:$('aDate').value,category:$('aCategory').value,desc:$('aDesc').value})}
+function addSkill(){const t=$('sName').value.trim();if(!t)return;commit('skills',{name:t,level:$('sLevel').value,desc:$('sDesc').value})}
+function addProject(){const t=$('pTitle').value.trim();if(!t)return;commit('projects',{title:t,period:$('pPeriod').value,role:$('pRole').value,desc:$('pDesc').value})}
+function addGoal(){const t=$('gTitle').value.trim();if(!t)return;commit('goals',{title:t,date:$('gDate').value})}
+function del(kind,i){if(confirm('Удалить запись?')){if(editing&&editing.kind===kind)cancelEdit(kind);data[kind].splice(i,1);save()}}
 function toggleGoal(i){data.goals[i].done=!data.goals[i].done;save()}
 
 function renderTrends(){
@@ -241,12 +254,12 @@ return `<span class="due ${days<=14?'soon':''}">Осталось дней: ${day
 
 function render(){
 $('statAchievements').textContent=data.achievements.length;$('statSkills').textContent=data.skills.length;$('statProjects').textContent=data.projects.length;$('statGoals').textContent=data.goals.filter(g=>!g.done).length;
-const delBtn=(k,i)=>`<div class="actions edit-only"><button class="danger" onclick="del('${k}',${i})">Удалить</button></div>`;
+const delBtn=(k,i)=>`<div class="actions edit-only"><button class="secondary" onclick="edit('${k}',${i})">Редактировать</button><button class="danger" onclick="del('${k}',${i})">Удалить</button></div>`;
 const ach=[...data.achievements.map((x,i)=>({x,i}))].sort((a,b)=>String(b.x.date||'').localeCompare(String(a.x.date||'')));
 $('achievements').innerHTML=ach.map(({x,i})=>`<div class="t-item"><h3>${esc(x.title)}</h3><div class="meta">${x.date?esc(fmtDay(x.date)):''} ${x.category?`<span class="badge">${esc(x.category)}</span>`:''}</div><div class="desc">${esc(x.desc)}</div>${delBtn('achievements',i)}</div>`).join('')||emptyText();
 $('skills').innerHTML=data.skills.map((x,i)=>{const n=Math.max(0,LEVELS.indexOf(x.level))+1;return `<div class="item"><h3>${esc(x.name)}</h3><div class="meta">${esc(x.level||'')}</div><div class="level">${LEVELS.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><div class="desc">${esc(x.desc)}</div>${delBtn('skills',i)}</div>`}).join('')||emptyText();
 $('projects').innerHTML=data.projects.map((x,i)=>`<div class="item" style="margin-bottom:12px"><h3>${esc(x.title)}</h3><div class="meta">${x.period?`<span class="badge">${esc(x.period)}</span>`:''}${esc(x.role||'')}</div><div class="desc">${esc((x.desc||'').trim())}</div>${delBtn('projects',i)}</div>`).join('')||emptyText();
-$('goals').innerHTML=data.goals.map((x,i)=>`<div class="goal ${x.done?'done':''}"><div class="mark">${x.done?'✓':''}</div><div style="flex:1;min-width:0"><h3 style="margin:0 0 4px;font-size:16px;overflow-wrap:anywhere">${esc(x.title)}</h3><div class="meta">${x.date?'Срок: '+esc(fmtDay(x.date))+' ':''}${dueBadge(x)}</div><div class="actions edit-only"><button class="secondary" onclick="toggleGoal(${i})">${x.done?'Отметить как активную':'Отметить выполненной'}</button><button class="danger" onclick="del('goals',${i})">Удалить</button></div></div></div>`).join('')||emptyText()}
+$('goals').innerHTML=data.goals.map((x,i)=>`<div class="goal ${x.done?'done':''}"><div class="mark">${x.done?'✓':''}</div><div style="flex:1;min-width:0"><h3 style="margin:0 0 4px;font-size:16px;overflow-wrap:anywhere">${esc(x.title)}</h3><div class="meta">${x.date?'Срок: '+esc(fmtDay(x.date))+' ':''}${dueBadge(x)}</div><div class="actions edit-only"><button class="secondary" onclick="toggleGoal(${i})">${x.done?'Отметить как активную':'Отметить выполненной'}</button><button class="secondary" onclick="edit('goals',${i})">Редактировать</button><button class="danger" onclick="del('goals',${i})">Удалить</button></div></div></div>`).join('')||emptyText()}
 
 function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='portfolio-data.json';a.click()}
 function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);data={...emptyData(),...d};save()}catch{alert('Не удалось прочитать файл')}};r.readAsText(f)}
