@@ -53,46 +53,57 @@
   "skills": [
     {
       "name": "Обучение и развитие",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/obuchenie-i-razvitie"
     },
     {
       "name": "Навыки публичных выступлений",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/navyki-publichnykh-vystuplenii"
     },
     {
       "name": "Коммуникации",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/kommunikatsii"
     },
     {
       "name": "Клиентоцентричность",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/klientotsentrichnost"
     },
     {
       "name": "Переговорные навыки",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/pregovornye-navyki"
     },
     {
       "name": "Развитие и мотивация команды",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/razvitie-i-motivatsiia-komandy"
     },
     {
       "name": "Сотрудничество",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/sotrudnichestvo"
     },
     {
       "name": "Стратегическое мышление",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/strategicheskoe-myshlenie"
     },
     {
       "name": "Системное мышление и решение проблем",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/sistemnoe-myshlenie-i-reshenie-problem"
     },
     {
       "name": "Управление изменениями",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/upravlenie-izmeneniiami"
     },
     {
       "name": "Применение и развитие технологий",
+      "level": "Экспертный",
       "desc": "Навык из профиля AwardMe: https://awardme.ru/skills/primenenie-i-razvitie-tekhnologii"
     }
   ],
