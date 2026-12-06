@@ -106,7 +106,7 @@ footer{padding:16px 14px}
 </div>
 </header>
 <nav><div class="in">
-<a href="#overview" data-tab="overview">Обзор</a><a href="#trends" data-tab="trends">Тренды</a><a href="#habr" data-tab="habr">Статьи на Хабр</a><a href="#achievements" data-tab="achievements">Достижения</a><a href="#skills" data-tab="skills">Навыки</a><a href="#projects" data-tab="projects">Проекты</a><a href="#goals" data-tab="goals">Цели</a>
+<a href="#overview" data-tab="overview">Обзор</a><a href="#trends" data-tab="trends">Тренды</a><a href="#habr" data-tab="habr">Статьи на Хабр</a><a href="#achievements" data-tab="achievements">Достижения</a><a href="#skills" data-tab="skills">Навыки</a><a href="#projects" data-tab="projects">Проекты/Инициативы</a><a href="#goals" data-tab="goals">Цели</a>
 </div></nav>
 <main>
 
@@ -123,7 +123,7 @@ footer{padding:16px 14px}
 <div class="stats">
 <a class="stat" href="#achievements" data-tab="achievements"><b id="statAchievements">0</b><span>Достижений</span></a>
 <a class="stat" href="#skills" data-tab="skills"><b id="statSkills">0</b><span>Навыков</span></a>
-<a class="stat" href="#projects" data-tab="projects"><b id="statProjects">0</b><span>Проектов</span></a>
+<a class="stat" href="#projects" data-tab="projects"><b id="statProjects">0</b><span>Проектов/инициатив</span></a>
 <a class="stat" href="#goals" data-tab="goals"><b id="statGoals">0</b><span>Активных целей</span></a>
 </div>
 </section>
@@ -171,7 +171,7 @@ footer{padding:16px 14px}
 
 <div class="panel" id="tab-projects">
 <section class="card edit-only">
-<h2>Добавить / изменить проект</h2>
+<h2>Добавить / изменить проект или инициативу</h2>
 <div class="row"><div><label>Тема</label><select id="pTopic"></select></div><div><label>Технология</label><input id="pTech" placeholder="Через запятую: Airflow, Greenplum, LLM-агент"></div></div>
 <label>Название</label><input id="pTitle">
 <div class="row"><div><label>Период</label><input id="pPeriod" placeholder="2026"></div><div><label>Роль</label><input id="pRole"></div></div>
@@ -184,11 +184,11 @@ footer{padding:16px 14px}
 <label>Реализация и результат (метрики, прототипы, PoC)</label><textarea id="pResult"></textarea>
 <label>Мой вклад</label><textarea id="pContrib"></textarea>
 <label>Что передано другим (выступления, статьи, артефакты)</label><textarea id="pShare"></textarea>
-<label>Какие требования бейджа покрывает проект</label><div id="pCover"></div>
-<div class="actions"><button class="primary" id="btn-projects" onclick="addProject()">Добавить проект</button><button class="secondary" id="cancel-projects" style="display:none" onclick="cancelEdit('projects')">Отмена</button></div>
+<label>Какие требования бейджа покрывает проект или инициатива</label><div id="pCover"></div>
+<div class="actions"><button class="primary" id="btn-projects" onclick="addProject()">Добавить проект/инициативу</button><button class="secondary" id="cancel-projects" style="display:none" onclick="cancelEdit('projects')">Отмена</button></div>
 </section>
 <section class="card edit-only"><h2>Покрытие требований бейджа</h2><div id="coverage"></div></section>
-<section class="card"><h2>Проекты и опыт</h2><div class="filters" id="projFilters"></div><div id="projects"></div></section>
+<section class="card"><h2>Проекты/Инициативы</h2><div class="filters" id="projFilters"></div><div id="projects"></div></section>
 </div>
 
 <div class="panel" id="tab-goals">
@@ -218,9 +218,9 @@ const KEY='portfolio_edit_v3';
 const EDIT=new URLSearchParams(location.search).has('edit');
 const LEVELS=['Начальный','Средний','Продвинутый','Экспертный'];
 const TABS=['overview','trends','habr','achievements','skills','projects','goals'];
-const ADDTXT={achievements:'Добавить достижение',skills:'Добавить навык',projects:'Добавить проект',goals:'Добавить цель'};
+const ADDTXT={achievements:'Добавить достижение',skills:'Добавить навык',projects:'Добавить проект/инициативу',goals:'Добавить цель'};
 const FIELDS={achievements:['aTitle','aDate','aDesc','aUrl'],skills:['sName','sDesc'],projects:['pTitle','pPeriod','pRole','pTech','pDesc','pContext','pUncert','pAdapt','pDecisions','pModels','pResult','pContrib','pShare'],goals:['gTitle','gDate']};
-const PTOPICS=['AI и автоматизация сопровождения','Архитектура Data Intelligence Platform','Тренды и ландшафт данных','Развитие направления и передача знаний','Другое'];
+const PTOPICS=['Загрузка данных в КАП','Автоматизация внедрения реплик','Автоматизация процессов сопровождения КАП','Архитектурная концепция DIP','Архитектурная концепция AI SL','Стандарт КАП-Ready','Анализ трендов','Анализ ландшафта','Развитие направления и передача знаний','Другое'];
 const REQS=['Примеры применения подходов и технологий, в т.ч. в нетиповых ситуациях и при неопределённости (обязательно)','Адаптация подходов под рабочий контекст: доработка, настройка, стандартизация (обязательно)','Участие в развитии технологического направления','Передача экспертных знаний другим','Архитектурные решения с альтернативами и обоснованием','Архитектурные модели','Практическая реализация (PoC, работающее решение)','Понимание трендов и анализ ландшафта'];
 const HABR_TOPICS={
 'Архитектура данных':['lakehouse','data lake','озер','data mesh','data product','debezium','airflow','dbt','etl','elt','cdc','dwh','delta lake','iceberg','архитектур','хранилищ'],
@@ -258,7 +258,7 @@ function edit(k,i){
 const x=data[k][i];if(!x)return;editing={kind:k,i};
 if(k==='achievements'){$('aTitle').value=x.title||'';$('aDate').value=x.date||'';$('aCategory').value=x.category||'Другое';$('aDesc').value=x.desc||'';$('aUrl').value=x.url||''}
 if(k==='skills'){$('sName').value=x.name||'';$('sLevel').value=x.level||'Начальный';$('sDesc').value=x.desc||''}
-if(k==='projects'){$('pTitle').value=x.title||'';$('pPeriod').value=x.period||'';$('pRole').value=x.role||'';$('pTech').value=x.tech||'';$('pDesc').value=x.desc||'';$('pContext').value=x.context||'';$('pUncert').value=x.uncert||'';$('pAdapt').value=x.adapt||'';$('pDecisions').value=x.decisions||'';$('pModels').value=x.models||'';$('pResult').value=x.result||'';$('pContrib').value=x.contrib||'';$('pShare').value=x.share||'';$('pTopic').value=x.topic||'Другое';const cv=x.cover||[];document.querySelectorAll('.pcov').forEach(c=>c.checked=cv.includes(Number(c.value)))}
+if(k==='projects'){$('pTitle').value=x.title||'';$('pPeriod').value=x.period||'';$('pRole').value=x.role||'';$('pTech').value=x.tech||'';$('pDesc').value=x.desc||'';$('pContext').value=x.context||'';$('pUncert').value=x.uncert||'';$('pAdapt').value=x.adapt||'';$('pDecisions').value=x.decisions||'';$('pModels').value=x.models||'';$('pResult').value=x.result||'';$('pContrib').value=x.contrib||'';$('pShare').value=x.share||'';$('pTopic').value=PTOPICS.includes(x.topic)?x.topic:'Другое';const cv=x.cover||[];document.querySelectorAll('.pcov').forEach(c=>c.checked=cv.includes(Number(c.value)))}
 if(k==='goals'){$('gTitle').value=x.title||'';$('gDate').value=x.date||''}
 setBtn(k,true);$('btn-'+k).closest('section').scrollIntoView({behavior:'smooth',block:'center'})}
 function addAchievement(){const t=$('aTitle').value.trim();if(!t)return;commit('achievements',{title:t,date:$('aDate').value,category:$('aCategory').value,desc:$('aDesc').value,url:safeUrl($('aUrl').value)})}
@@ -310,7 +310,7 @@ function renderProjects(delBtn){
 const topics=[...new Set(data.projects.map(pTopic))];
 if(projFilter!=='all'&&!topics.includes(projFilter))projFilter='all';
 $('projFilters').innerHTML=topics.length>1?['all',...topics].map(t=>`<button class="filter ${t===projFilter?'active':''}" data-p="${esc(t)}">${t==='all'?'Все темы':esc(t)}</button>`).join(''):'';
-$('coverage').innerHTML=REQS.map((r,i)=>{const n=data.projects.filter(p=>(p.cover||[]).includes(i)).length;return `<div class="chk"><span>${n?'✅':'⬜'}</span><span>${esc(r)}${n?' — проектов: '+n:''}</span></div>`}).join('');
+$('coverage').innerHTML=REQS.map((r,i)=>{const n=data.projects.filter(p=>(p.cover||[]).includes(i)).length;return `<div class="chk"><span>${n?'✅':'⬜'}</span><span>${esc(r)}${n?' — проектов/инициатив: '+n:''}</span></div>`}).join('');
 const list=data.projects.map((x,i)=>({x,i})).filter(({x})=>projFilter==='all'||pTopic(x)===projFilter);
 $('projects').innerHTML=list.map(({x,i})=>{
 const techs=String(x.tech||'').split(',').map(s=>s.trim()).filter(Boolean);
